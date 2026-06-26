@@ -1,0 +1,30 @@
+version: 1
+
+plan:
+  id: null
+  title: null
+  status: planning
+  plan_path: null
+  spec_path: null
+  current_phase: phase-01
+  current_task: task-01
+
+model_policy:
+  high_model_required: false
+  default_model: composer-2.5
+  degraded_mode_allowed: true
+
+defaults:
+  gate_profile: standard-implementation
+  gate_profile_version: 1
+  implementation_delegate: superpowers:subagent-driven-development
+  code_review_delegate: superpowers:requesting-code-review
+  mcp_review_required: true
+
+phases: []
+
+finalization:
+  status: pending
+  completed_gates: []
+  blocked_gates: []
+  evidence: {}

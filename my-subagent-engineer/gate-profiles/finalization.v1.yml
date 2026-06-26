@@ -1,0 +1,25 @@
+id: finalization
+version: 1
+description: Plan-wide finish gates after all phases complete.
+
+gates:
+  - id: verify_gates
+    required: true
+    instruction: gate-instructions/verify-gates.md
+
+  - id: full_suite_validation
+    required: true
+    instruction: gate-instructions/full-suite-validation.md
+
+  - id: global_checks
+    required: true
+    instruction: gate-instructions/global-checks.md
+
+  - id: finish_branch
+    required: true
+    instruction: gate-instructions/finish-branch.md
+    default_delegate: superpowers:finishing-a-development-branch
+
+  - id: finalization_report
+    required: true
+    instruction: gate-instructions/finalization.md

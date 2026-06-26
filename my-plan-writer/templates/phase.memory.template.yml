@@ -1,0 +1,22 @@
+id: null
+title: null
+status: pending
+
+goal: null
+acceptance: []
+depends_on: []
+
+current_task: task-01
+
+tasks: []
+
+phase_gates:
+  gate_profile: standard-phase
+  gate_profile_version: 1
+  completed_gates: []
+  blocked_gates: []
+  evidence: {}
+
+issues:
+  blockers: []
+  generated_subtasks: []

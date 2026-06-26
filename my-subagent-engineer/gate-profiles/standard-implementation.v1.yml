@@ -1,0 +1,63 @@
+id: standard-implementation
+version: 1
+description: >-
+  Default gate profile for code implementation tasks. Every gate names the skill/tool
+  to invoke (default_delegate) and the action to take. Review gates loop (fix +
+  re-review) until clean before they complete.
+
+gates:
+  - id: enrich_task
+    required: true
+    instruction: gate-instructions/enrich-task.md
+    action: "Fill this task's goal, acceptance, and files in task memory — concrete, no placeholders."
+
+  - id: route_task
+    required: true
+    instruction: gate-instructions/route-task.md
+    action: "Confirm the domain skill, files to change/not-change, and the exact test/validation commands for this task."
+
+  - id: tdd_baseline
+    required: true
+    instruction: gate-instructions/tdd-baseline.md
+    default_delegate: superpowers:test-driven-development
+    action: "Invoke test-driven-development. Write the FAILING tests first and capture the RED run BEFORE any implementation."
+
+  - id: implementation
+    required: true
+    instruction: gate-instructions/implementation.md
+    default_delegate: superpowers:subagent-driven-development
+    action: "Invoke subagent-driven-development. Implement ONLY this task, to make the RED tests pass."
+
+  - id: self_review
+    required: true
+    instruction: gate-instructions/self-review.md
+    action: "Re-read your own diff against the task spec/acceptance; fix obvious gaps and drift now."
+
+  - id: tests_after_implementation
+    required: true
+    instruction: gate-instructions/testing.md
+    default_delegate: superpowers:test-driven-development
+    action: "Run this task's tests; paste the real output. Must be GREEN before review."
+
+  - id: code_review
+    required: true
+    instruction: gate-instructions/code-review.md
+    default_delegate: superpowers:requesting-code-review
+    action: "Invoke requesting-code-review on the real diff (BASE..HEAD). Apply fixes and RE-REVIEW; complete only when no Critical/Important remain."
+
+  - id: mcp_review
+    required: true
+    instruction: gate-instructions/mcp-review.md
+    default_delegate: "mcp:chatgpt_reviewer (submit_critique + get_critique_result)"
+    action: "Submit the diff + spec to the Reviewer MCP. Apply fixes and RE-SUBMIT until the decision is approved. Record the real reviewId."
+
+  - id: final_tests
+    required: true
+    instruction: gate-instructions/final-tests.md
+    default_delegate: superpowers:test-driven-development
+    action: "Re-run the full task test set after review fixes; paste the GREEN output."
+
+  - id: task_report
+    required: true
+    instruction: gate-instructions/task-report.md
+    action: "Write the task report: what changed, tests, code review + reviewId, deferrals."

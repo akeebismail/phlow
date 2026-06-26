@@ -1,0 +1,34 @@
+id: review-fix
+version: 1
+description: Targeted fix cycle after review findings without full re-implementation.
+
+gates:
+  - id: route_task
+    required: true
+    instruction: gate-instructions/route-task.md
+
+  - id: implementation
+    required: true
+    instruction: gate-instructions/implementation.md
+    default_delegate: superpowers:subagent-driven-development
+
+  - id: tests
+    required: true
+    instruction: gate-instructions/testing.md
+
+  - id: code_review
+    required: true
+    instruction: gate-instructions/code-review.md
+    default_delegate: superpowers:requesting-code-review
+
+  - id: code_review_fixes
+    required: true
+    instruction: gate-instructions/code-review-fixes.md
+
+  - id: mcp_review_fixes
+    required: true
+    instruction: gate-instructions/mcp-review-fixes.md
+
+  - id: task_report
+    required: true
+    instruction: gate-instructions/task-report.md

@@ -1,0 +1,25 @@
+id: docs-only
+version: 1
+description: Documentation-only tasks with no executable behavior change.
+
+gates:
+  - id: enrich_task
+    required: true
+    instruction: gate-instructions/enrich-task.md
+
+  - id: route_task
+    required: true
+    instruction: gate-instructions/route-task.md
+
+  - id: implementation
+    required: true
+    instruction: gate-instructions/implementation.md
+    default_delegate: superpowers:subagent-driven-development
+
+  - id: self_review
+    required: true
+    instruction: gate-instructions/self-review.md
+
+  - id: task_report
+    required: true
+    instruction: gate-instructions/task-report.md

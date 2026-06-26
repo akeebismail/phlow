@@ -1,0 +1,46 @@
+id: null
+phase: null
+title: null
+status: pending
+
+goal: null
+acceptance: []
+depends_on: []
+
+domain: null
+domain_skill: null
+
+delegates:
+  implementation: superpowers:subagent-driven-development
+  code_review: superpowers:requesting-code-review
+  mcp_review: mcp-review
+
+mcp_review_required: true
+
+model_policy:
+  high_model_required: false
+  preferred_model: composer-2.5
+  degraded_mode_allowed: true
+
+gate_profile: standard-implementation
+gate_profile_version: 1
+
+gate_overrides:
+  add: []
+  add_after: {}
+  skip: []
+
+current_gate: enrich_task
+completed_gates: []
+blocked_gates: []
+
+evidence: {}
+
+risks: []
+test_expectations: []
+
+issues:
+  review_findings: []
+  mcp_findings: []
+  test_failures: []
+  generated_subtasks: []

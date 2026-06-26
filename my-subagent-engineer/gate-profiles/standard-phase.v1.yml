@@ -1,0 +1,21 @@
+id: standard-phase
+version: 1
+description: Default closeout gates after all tasks in a phase complete.
+
+gates:
+  - id: phase_tests
+    required: true
+    instruction: gate-instructions/phase-tests.md
+
+  - id: phase_code_review
+    required: true
+    instruction: gate-instructions/phase-code-review.md
+    default_delegate: superpowers:requesting-code-review
+
+  - id: phase_mcp_review
+    required: true
+    instruction: gate-instructions/phase-mcp-review.md
+
+  - id: phase_report
+    required: true
+    instruction: gate-instructions/phase-report.md
